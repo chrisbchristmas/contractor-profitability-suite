@@ -8,7 +8,7 @@ export default function ForElectrical() {
       trade="Electrical"
       slug="electrical"
       icon={Zap}
-      metaDescription="Job costing and change order software for electrical contractors. Price panel upgrade scope creep, track permit delays, and protect margin. From $19/month."
+      metaDescription="Job costing and change order software for electrical contractors. Price panel upgrade scope creep, track permit delays, and protect margin. From $49/month."
       intro="Scope creep on panel upgrades and permit/inspection delays turn profitable quotes into losses. Contractor Profitability Suite shows your real margin per job while there is still time to price the extra work instead of absorbing it."
       features={[
         {

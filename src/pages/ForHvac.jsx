@@ -8,7 +8,7 @@ export default function ForHvac() {
       trade="HVAC"
       slug="hvac"
       icon={Thermometer}
-      metaDescription="Job costing and change order software built for HVAC contractors. Track equipment cost swings, callback labor, and true per-job margin. From $19/month."
+      metaDescription="Job costing and change order software built for HVAC contractors. Track equipment cost swings, callback labor, and true per-job margin. From $49/month."
       intro="Equipment cost swings and unbilled callbacks eat HVAC margins silently, job after job. Contractor Profitability Suite shows your true cost per install and repair — including burdened labor and callback hours — before the season's profit disappears."
       features={[
         {

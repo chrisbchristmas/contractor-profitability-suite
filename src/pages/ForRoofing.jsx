@@ -8,7 +8,7 @@ export default function ForRoofing() {
       trade="Roofing"
       slug="roofing"
       icon={CloudRain}
-      metaDescription="Job costing and change order software for roofing contractors. Track material waste, weather delays, and insurance supplements before they eat margin. From $19/month."
+      metaDescription="Job costing and change order software for roofing contractors. Track material waste, weather delays, and insurance supplements before they eat margin. From $49/month."
       intro="Material waste, weather delays, and supplement/insurance change orders sink roofing margins. Contractor Profitability Suite tracks waste, delay hours, and supplements in one place, so the job you quoted is the job you profited on."
       features={[
         {

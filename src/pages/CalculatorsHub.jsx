@@ -93,7 +93,7 @@ export default function CalculatorsHub() {
       <section className="bg-slate-700 py-16">
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h2 className="text-2xl font-bold text-white mb-3">Want these tools built into your workflow?</h2>
-          <p className="text-slate-300 mb-6">Get real-time margin tracking, change order pricing, and leakage detection on every job. Plans from $19/month.</p>
+          <p className="text-slate-300 mb-6">Get real-time margin tracking, change order pricing, and leakage detection on every job. Plans from $49/month.</p>
           <Link to="/pricing">
             <Button size="lg" className="bg-blue-500 hover:bg-blue-400 px-8 text-base h-12">
               See Plans & Pricing <ArrowRight className="h-4 w-4 ml-1" />

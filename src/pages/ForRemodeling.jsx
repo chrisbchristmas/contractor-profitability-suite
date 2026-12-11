@@ -8,7 +8,7 @@ export default function ForRemodeling() {
       trade="Remodeling"
       slug="remodeling"
       icon={DollarSign}
-      metaDescription="Job costing and change order software for remodeling contractors. Price homeowner scope changes, track allowance overages, and see true margin per job. From $19/month."
+      metaDescription="Job costing and change order software for remodeling contractors. Price homeowner scope changes, track allowance overages, and see true margin per job. From $49/month."
       intro="Homeowner-driven scope changes and allowance overages are where remodel margins go to die. Contractor Profitability Suite prices every change with full burden and markup, and tracks every allowance before it eats the profit you quoted."
       features={[
         {

@@ -42,7 +42,7 @@ const FEATURES = [
   {
     id: "starting_price",
     label: "Starting price",
-    cps: "$19/mo Starter · $39/mo Pro",
+    cps: "$49/mo Starter · $99/mo Pro",
   },
 ];
 
@@ -180,7 +180,7 @@ export default function ComparePage({
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">See your true job margin before you sign</h2>
           <p className="text-slate-300 mb-8">
-            Try the free job costing calculator, or start a 14-day trial. Plans from $19/month.
+            Try the free job costing calculator, or start a 14-day trial. Plans from $49/month.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/register">

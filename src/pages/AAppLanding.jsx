@@ -299,7 +299,7 @@ export default function AAppLanding() {
           </div>
           <div className="flex items-center justify-between mt-2">
             <span className="text-slate-500 text-sm">One month of this software</span>
-            <span className="font-semibold text-emerald-600">$19</span>
+            <span className="font-semibold text-emerald-600">$49</span>
           </div>
         </div>
       </section>
@@ -308,7 +308,7 @@ export default function AAppLanding() {
       <section className="bg-slate-700 py-20">
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to protect your margins?</h2>
-          <p className="text-slate-300 mb-8">Plans start at $19/month. No hidden fees. Cancel anytime.</p>
+          <p className="text-slate-300 mb-8">Plans start at $49/month. No hidden fees. Cancel anytime.</p>
           <div className="flex flex-col items-center gap-2">
             <Link to="/pricing">
               <Button size="lg" className="bg-blue-500 hover:bg-blue-400 px-10 text-base h-12">

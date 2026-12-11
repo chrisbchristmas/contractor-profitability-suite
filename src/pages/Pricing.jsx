@@ -10,7 +10,7 @@ const PLANS = [
   {
     id: "solo",
     name: "Solo",
-    price: 19,
+    price: 49,
     icon: Zap,
     description: "Perfect for individual contractors",
     features: SOLO_FEATURES,
@@ -18,7 +18,7 @@ const PLANS = [
   {
     id: "pro",
     name: "Pro",
-    price: 39,
+    price: 99,
     icon: Shield,
     description: "For growing contractor teams",
     features: ["Everything in Solo", ...PRO_FEATURES],
@@ -27,7 +27,7 @@ const PLANS = [
 ];
 
 export default function Pricing() {
-  useSeoTitle("Pricing - $19/mo Job Costing Software for Contractors | Contractor Profitability Suite");
+  useSeoTitle("Pricing - $49/mo Job Costing Software for Contractors | Contractor Profitability Suite");
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
@@ -54,7 +54,7 @@ export default function Pricing() {
             Simple, transparent pricing
           </h1>
           <p className="text-lg text-slate-500 max-w-2xl mx-auto">
-            Plans start at $19/month. No hidden fees. Cancel anytime.
+            Plans start at $49/month. No hidden fees. Cancel anytime.
           </p>
         </div>
 

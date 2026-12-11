@@ -129,7 +129,7 @@ export default function TradePage({
           </div>
           <div className="flex items-center justify-between mt-2">
             <span className="text-slate-500 text-sm">One month of this software</span>
-            <span className="font-semibold text-emerald-600">$19</span>
+            <span className="font-semibold text-emerald-600">$49</span>
           </div>
         </div>
       </section>
@@ -139,7 +139,7 @@ export default function TradePage({
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold text-white mb-4">Stop absorbing the losses. Price them.</h2>
           <p className="text-slate-300 mb-8">
-            Try the free job costing calculator, or start a 14-day trial. Plans from $19/month, 30-day money-back guarantee.
+            Try the free job costing calculator, or start a 14-day trial. Plans from $49/month, 30-day money-back guarantee.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to="/register">

@@ -27,7 +27,7 @@ export default function TermsOfService() {
         <section>
           <h2 className="text-lg font-semibold text-slate-900 mb-2">3. Subscription Billing</h2>
           <p>
-            We offer paid subscription plans starting at $19.00 per month. Plan pricing and features are displayed on our pricing page. By subscribing, you authorize us to charge your payment method through our payment processor, Stripe, on a recurring monthly basis until you cancel.
+            We offer paid subscription plans starting at $49.00 per month. Plan pricing and features are displayed on our pricing page. By subscribing, you authorize us to charge your payment method through our payment processor, Stripe, on a recurring monthly basis until you cancel.
           </p>
           <ul className="list-disc pl-5 space-y-1 mt-2">
             <li><strong>Auto-renewal:</strong> Subscriptions automatically renew at the end of each billing cycle unless canceled before the renewal date.</li>

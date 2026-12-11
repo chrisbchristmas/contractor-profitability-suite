@@ -304,7 +304,7 @@ export default function FreeJobCostingCalculator() {
           </h2>
           <p className="text-blue-100 text-sm sm:text-base mb-6 max-w-lg mx-auto">
             Stop calculating job costs by hand. Contractor Profitability Suite tracks labor burden,
-            change order margins, and profit leakage — automatically. Plans from $19/month.
+            change order margins, and profit leakage — automatically. Plans from $49/month.
           </p>
           <Link
             to="/billing"

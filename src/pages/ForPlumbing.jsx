@@ -8,7 +8,7 @@ export default function ForPlumbing() {
       trade="Plumbing"
       slug="plumbing"
       icon={Wrench}
-      metaDescription="Job costing and change order software for plumbing contractors. Price emergency calls correctly, hold material markup, and see true margin per job. From $19/month."
+      metaDescription="Job costing and change order software for plumbing contractors. Price emergency calls correctly, hold material markup, and see true margin per job. From $49/month."
       intro="Emergency call pricing and material markup confusion make plumbing margins a guessing game. Contractor Profitability Suite prices every job with true labor burden and consistent markup, so you know your real margin before you leave the driveway."
       features={[
         {
