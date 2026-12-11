@@ -28,13 +28,24 @@ export default function Contact() {
             Have a question about Contractor Profitability Suite, your account, billing, or need a hand getting set up?
             We're here to help. Send us an email and our support team will get back to you as soon as possible.
           </p>
-          <a
-            href="mailto:support@contractorprofitabilitysuite.com"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
-          >
-            <Mail className="h-4 w-4" />
-            support@contractorprofitabilitysuite.com
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href="mailto:contractorprosuite@gmail.com?subject=Support%20request"
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors"
+            >
+              <Mail className="h-4 w-4" />
+              contractorprosuite@gmail.com
+            </a>
+            <a
+              href="mailto:contractorprosuite@gmail.com?subject=Feature%20request%20%2F%20suggestion"
+              className="inline-flex items-center gap-2 border border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold px-6 py-3 rounded-xl transition-colors"
+            >
+              Suggest a feature
+            </a>
+          </div>
+          <p className="text-sm text-slate-500 mt-6">
+            Got an idea that would make this better for your business? Tell us. We read every message and build what contractors ask for.
+          </p>
         </div>
       </main>
     </div>

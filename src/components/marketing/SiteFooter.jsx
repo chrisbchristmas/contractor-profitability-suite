@@ -36,7 +36,8 @@ export default function SiteFooter({ activeSlug }) {
             <Link to="/compare" className="hover:text-slate-600 transition-colors">Compare</Link>
             <Link to="/PrivacyPolicy" className="hover:text-slate-600 transition-colors">Privacy</Link>
             <Link to="/Terms" className="hover:text-slate-600 transition-colors">Terms</Link>
-            <a href="mailto:support@contractorprofitabilitysuite.com" className="hover:text-slate-600 transition-colors">Contact</a>
+            <a href="mailto:contractorprosuite@gmail.com?subject=Support%20request" className="hover:text-slate-600 transition-colors">Contact</a>
+            <a href="mailto:contractorprosuite@gmail.com?subject=Feature%20request%20%2F%20suggestion" className="hover:text-slate-600 transition-colors">Suggest a feature</a>
           </div>
         </div>
 
