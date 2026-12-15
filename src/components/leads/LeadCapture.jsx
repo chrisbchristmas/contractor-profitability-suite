@@ -55,7 +55,7 @@ export default function LeadCapture({ source, calcInputs, calcResult, getCalcDat
       localStorage.setItem(storageKey, email);
       setDone("Sent. Check your inbox.");
     } catch (err) {
-      setError("Something went wrong. Please try again.");
+      setError("We could not send that email right now. Please try again in a minute.");
     }
     setSending(false);
   };

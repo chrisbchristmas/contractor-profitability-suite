@@ -74,27 +74,31 @@ export async function authMe(req) {
   return { ...user, ...appUser };
 }
 
-// shortcut: uses SendGrid (existing account) instead of Resend to avoid a new signup; swap back if Resend is ever preferred.
+// Sends through Resend (RESEND_API_KEY secret). Returns true only when the provider accepted the message,
+// so callers can tell the user the truth instead of reporting "sent" on a failed send.
 export async function sendEmail({ to, subject, body, text, from_name }) {
-  const apiKey = Deno.env.get('SENDGRID_API_KEY');
+  const apiKey = Deno.env.get('RESEND_API_KEY');
   if (!apiKey) {
-    console.error('SENDGRID_API_KEY not configured — email not sent:', { to, subject });
-    return;
+    console.error('RESEND_API_KEY not configured, email not sent:', { to, subject });
+    return false;
   }
-  const res = await fetch('https://api.sendgrid.com/v3/mail/send', {
+  const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      personalizations: [{ to: [{ email: to }] }],
-      from: { email: 'noreply@contractorprofitabilitysuite.com', name: from_name || 'Contractor Profitability Suite' },
+      from: `${from_name || 'Contractor Profitability Suite'} <noreply@contractorprofitabilitysuite.com>`,
+      to: [to],
+      reply_to: 'contractorprosuite@gmail.com',
       subject,
-      content: [
-        ...(text ? [{ type: 'text/plain', value: text }] : []),
-        { type: 'text/html', value: body },
-      ],
+      html: body,
+      ...(text ? { text } : {}),
     }),
   });
-  if (!res.ok) console.error('sendEmail failed:', await res.text());
+  if (!res.ok) {
+    console.error('sendEmail failed:', res.status, await res.text());
+    return false;
+  }
+  return true;
 }
 
 // base44.integrations.Core.InvokeLLM equivalent — calls Anthropic directly and

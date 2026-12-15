@@ -58,13 +58,14 @@ Deno.serve(async (req) => {
       .filter(([k, v]) => label(k) && (typeof v === "number" ? Number.isFinite(v) : label(v))).slice(0, 25));
     const text = buildBody(calc, label(body.source), label(body.trade));
 
-    await sendEmail({
+    const delivered = await sendEmail({
       to: email,
       from_name: "Contractor Profitability Suite",
       subject: "Your calculator breakdown + 5 margin leaks most contractors miss",
       text,
       body: `<pre style="font-family:inherit;white-space:pre-wrap;">${text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</pre>`,
     });
+    if (!delivered) return Response.json({ error: 'We could not send that email right now. Please try again shortly.' }, { status: 502, headers: corsHeaders });
 
     return Response.json({ ok: true }, { headers: corsHeaders });
   } catch (error) {

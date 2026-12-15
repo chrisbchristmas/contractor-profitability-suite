@@ -77,8 +77,7 @@ Deno.serve(async (req) => {
     try {
       const d = await digestFor(c);
       if (!d) continue;
-      await sendEmail({ to: c.email, subject: d.subject, body: d.html });
-      sent++;
+      if (await sendEmail({ to: c.email, subject: d.subject, body: d.html })) sent++;
     } catch (e) { console.error('digest failed for', c.id, e); }
   }
   return new Response(JSON.stringify({ sent }), { headers: { 'Content-Type': 'application/json' } });

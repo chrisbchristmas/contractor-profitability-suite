@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
       const APP_BASE_URL = 'https://contractorprofitabilitysuite.com';
       const resetUrl = `${APP_BASE_URL}/login?reset_token=${reset_token}`;
 
-      await sendEmail({
+      const delivered = await sendEmail({
         to: normalizedEmail,
         subject: 'Reset your Contractor Pro password',
         body: `<p>Hi ${customer.full_name || 'there'},</p>
@@ -40,6 +40,7 @@ Deno.serve(async (req) => {
 <p>If you didn't request this, you can safely ignore this email.</p>
 <p>— Contractor Pro Team</p>`,
       });
+      if (!delivered) console.error('forgotPassword: reset email was not delivered for customer', customer.id);
     }
 
     return Response.json({

@@ -99,7 +99,7 @@ const softwareJsonLd = {
   url: "https://contractorprofitabilitysuite.com",
   offers: {
     "@type": "Offer",
-    price: "19",
+    price: "49",
     priceCurrency: "USD",
   },
 };

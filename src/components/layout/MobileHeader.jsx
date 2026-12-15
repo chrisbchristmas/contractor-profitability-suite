@@ -33,7 +33,7 @@ export default function MobileHeader({ currentPageName }) {
           <div className="w-6 h-6 rounded-md bg-blue-700 flex items-center justify-center flex-shrink-0">
             <span className="text-white text-xs font-bold">CO</span>
           </div>
-          <span className="font-semibold text-gray-900 text-sm flex-1">Change Order Tracker</span>
+          <span className="font-semibold text-gray-900 text-sm flex-1">Contractor Profitability Suite</span>
           <NotificationBell />
           <Link
             to={createPageUrl("Billing")}

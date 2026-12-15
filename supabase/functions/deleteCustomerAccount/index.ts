@@ -1,4 +1,4 @@
-import { entities, sendEmail } from '../_shared/base44compat.ts';
+import { entities, sendEmail, supa } from '../_shared/base44compat.ts';
 import { corsHeaders } from '../_shared/cors.ts';
 import { sessionFresh } from '../_shared/security.ts';
 import bcrypt from 'npm:bcryptjs@2.4.3';
@@ -71,16 +71,28 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Removes every tenant row, crew logins and the Supabase auth user in one transaction (see supabase_11),
+    // so "permanently deleted" is true and the old data session has nothing left to read.
+    const { data: del, error: delErr } = await supa.rpc('delete_tenant', { p_customer_id: customer.id });
+    if (delErr) throw new Error(delErr.message);
+
+    // The bucket is public, so the uploaded files have to go too. A failed cleanup must not fail the deletion.
+    // shortcut: one remove() call, batch it if a tenant ever holds more than ~1000 files.
+    if (del?.files?.length) {
+      const { error: rmErr } = await supa.storage.from('attachments').remove(del.files);
+      if (rmErr) console.error('deleteCustomerAccount: file cleanup failed', rmErr.message);
+    }
+
+    // Confirmation only after the data is really gone; a failed send must not fail the deletion.
     await sendEmail({
       to: customer.email,
       subject: 'Account Deleted - Contractor Profitability Suite',
-      body: `Your account (${customer.email}) has been permanently deleted and any active subscriptions or free trials have been cancelled. You will not be charged going forward.\n\nIf you did not request this, please contact support immediately.`,
-    });
-
-    await entities.Customer.delete(customer.id);
+      body: `<p>Your account (${customer.email}) and its data have been permanently deleted, and any active subscription or free trial has been cancelled. You will not be charged going forward.</p><p>If you did not request this, reply to this email right away.</p>`,
+    }).catch((e) => console.error('deleteCustomerAccount: confirmation email failed', e));
 
     return Response.json({ success: true }, { headers: corsHeaders });
   } catch (error) {
+    console.error('deleteCustomerAccount error:', error);
     return Response.json({ error: 'Something went wrong. Please try again.' }, { status: 500, headers: corsHeaders });
   }
 });

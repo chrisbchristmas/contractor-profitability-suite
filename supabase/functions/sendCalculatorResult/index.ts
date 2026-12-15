@@ -51,12 +51,13 @@ Profit/Hr:    ${laborHours > 0 ? '$' + fmt(profitPerHour) : 'N/A'}
 
 Run more calculations at https://contractorprofitabilitysuite.com/free-change-order-calculator`;
 
-    await sendEmail({
+    const delivered = await sendEmail({
       to: email,
       subject: 'Your Change Order Profit Calculation',
       text: body_text,
       body: `<pre style="font-family:inherit;white-space:pre-wrap;">${body_text.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</pre>`,
     });
+    if (!delivered) return Response.json({ error: 'We could not send that email right now. Please try again shortly.' }, { status: 502, headers: corsHeaders });
 
     await entities.CalculatorUsage.create({
       emailed_result_to: email,

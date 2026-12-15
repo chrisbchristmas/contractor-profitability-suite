@@ -17,7 +17,7 @@ const PLANS = [
   {
     id: "solo",
     name: "Solo",
-    price: 19,
+    price: 49,
     icon: Zap,
     description: "Perfect for individual contractors",
     features: SOLO_FEATURES,
@@ -25,7 +25,7 @@ const PLANS = [
   {
     id: "pro",
     name: "Pro",
-    price: 39,
+    price: 99,
     icon: Shield,
     description: "For growing contractor teams",
     features: ["Everything in Solo", ...PRO_FEATURES],
@@ -184,7 +184,7 @@ export default function Billing() {
                   disabled={loadingPlan !== null}
                 >
                   <CreditCard className="h-4 w-4 mr-2" />
-                  {loadingPlan === plan.id ? "Redirecting..." : `Start 14-Day Trial`}
+                  {loadingPlan === plan.id ? "Redirecting..." : `Choose ${plan.name}`}
                 </Button>
               </div>
             );
