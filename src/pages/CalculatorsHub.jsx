@@ -43,7 +43,7 @@ export default function CalculatorsHub() {
             <div className="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center">
               <Shield className="h-4 w-4 text-white" />
             </div>
-            <span className="font-bold text-slate-900 text-lg">Contractor Pro</span>
+            <span className="font-bold text-slate-900 text-lg">Contractor Profitability Suite</span>
           </Link>
           <div className="flex items-center gap-3">
             <Link to={createPageUrl("Resources")}>

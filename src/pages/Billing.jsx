@@ -199,7 +199,7 @@ export default function Billing() {
           <div className="space-y-3 text-sm">
             <div className="flex justify-between">
               <span className="text-slate-500">Plan</span>
-              <span className="font-medium text-slate-900">{user?.subscription_plan || "MarginGuard"}</span>
+              <span className="font-medium text-slate-900">{user?.subscription_plan || "—"}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">Billing</span>

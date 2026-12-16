@@ -127,7 +127,7 @@ export default function AAppLanding() {
             <div className="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center">
               <Shield className="h-4 w-4 text-white" />
             </div>
-            <span className="font-bold text-slate-900 text-lg">Contractor Pro</span>
+            <span className="font-bold text-slate-900 text-lg">Contractor Profitability Suite</span>
           </div>
           {isMobile ? (
             <button onClick={() => setMenuOpen(!menuOpen)} className="p-2 text-slate-600">
@@ -205,7 +205,7 @@ export default function AAppLanding() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="text-3xl font-bold text-slate-900 text-center mb-4">Everything you need to run a tighter operation</h2>
           <p className="text-slate-500 text-center mb-14 max-w-xl mx-auto">
-            From quoting to closeout, Contractor Pro keeps your numbers accurate and your margins protected.
+            From quoting to closeout, Contractor Profitability Suite keeps your numbers accurate and your margins protected.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((f) => (

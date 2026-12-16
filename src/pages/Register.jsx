@@ -53,7 +53,7 @@ export default function Register() {
             <div className="h-10 w-10 rounded-xl bg-blue-600 flex items-center justify-center">
               <Shield className="h-5 w-5 text-white" />
             </div>
-            <span className="font-bold text-foreground text-xl">Contractor Pro</span>
+            <span className="font-bold text-foreground text-xl">Contractor Profitability Suite</span>
           </Link>
           <p className="text-muted-foreground mt-3 text-sm">Start your 14-day free trial</p>
         </div>

@@ -257,21 +257,19 @@ export function calculateEstimateVariance(estimate, job) {
 // Job Profit Ranking — sort by profit_per_hour DESC
 export function rankJobsByProfitability(jobs) {
   return jobs
-    .map(job => ({ ...job, _metrics: calculateJobDirectMetrics(job) }))
+    .map(job => ({ ...job, _metrics: calculateJobDirectMetrics(job) })).filter(job => job._metrics.totalCost > 0) // no costs logged yet = nothing to rank, not a 100% margin
     .sort((a, b) => b._metrics.profitPerHour - a._metrics.profitPerHour);
 }
 
 // Contractor Performance Summary
-export function calculateContractorPerformance(jobs, changeOrders) {
+export function calculateContractorPerformance(jobs, changeOrders = []) {
   const activeJobs = jobs.filter(j => (j.status || j.job_status) === "active");
   const jobsAtRisk = jobs.filter(j => j.profit_alerts && j.profit_alerts.trim() !== "");
-  const totalRevenue = jobs.reduce((s, j) => s + (j.contract_value || j.contract_price || 0), 0);
-  const totalProfit = jobs.reduce((s, j) => {
-    const { profit } = calculateJobDirectMetrics(j);
-    return s + profit;
-  }, 0);
-  const margins = jobs.map(j => calculateJobDirectMetrics(j).marginPercent).filter(m => m > 0);
-  const avgMargin = margins.length > 0 ? margins.reduce((s, m) => s + m, 0) / margins.length : 0;
+  // Same rollup as the job card (estimate + approved COs). Actual-cost metrics read 100% margin on a job with no costs logged yet.
+  const rollups = jobs.map(j => calculateJobMargins(j, changeOrders.filter(co => co.job_id === j.id)));
+  const totalRevenue = rollups.reduce((s, m) => s + m.adjustedRevenue, 0);
+  const totalProfit = rollups.reduce((s, m) => s + m.totalJobProfit, 0);
+  const avgMargin = totalRevenue > 0 ? (totalProfit / totalRevenue) * 100 : 0;
   return {
     totalRevenue: r2(totalRevenue),
     totalProfit: r2(totalProfit),
