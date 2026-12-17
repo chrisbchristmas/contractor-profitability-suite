@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 export default function PageNotFound() {
     const pageName = useLocation().pathname.substring(1);
 
-    // The static host serves index.html with HTTP 200 for unknown paths, so keep them out of search indexes.
+    // Unknown paths are served dist/404.html with a real 404 (scripts/static-routes.mjs). This tag covers in-app navigation to a bad path.
     useEffect(() => {
         const meta = document.createElement('meta');
         meta.name = 'robots';

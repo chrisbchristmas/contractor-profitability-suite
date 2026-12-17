@@ -139,7 +139,7 @@ export default function MarketingInsights() {
         <div className="bg-white rounded-xl border overflow-hidden">
           <div className="px-5 py-4 border-b flex items-center justify-between">
             <h2 className="font-semibold text-gray-800">All Published Articles ({withRate.length})</h2>
-            <Link to={createPageUrl("Blog")} className="text-blue-600 text-sm hover:underline flex items-center gap-1">
+            <Link to={createPageUrl("Resources")} className="text-blue-600 text-sm hover:underline flex items-center gap-1">
               View Blog <ExternalLink className="w-3 h-3" />
             </Link>
           </div>

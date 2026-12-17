@@ -55,7 +55,9 @@ export default function Dashboard() {
   const thisMonthLeakage = changeOrders
     .filter(co => { const d = new Date(co.created_date); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); })
     .reduce((s, co) => s + (co.leakage_amount || 0), 0);
-  const avgMargin = totalFinalPrice > 0
+  // No approved change-order revenue means there is no margin to grade, not a 0% margin that is "below target".
+  const hasCOMargin = totalFinalPrice > 0;
+  const avgMargin = hasCOMargin
     ? ((totalFinalPrice - totalCost) / totalFinalPrice * 100).toFixed(1)
     : "0.0";
 
@@ -129,9 +131,10 @@ export default function Dashboard() {
           />
           <StatCard
             label="Avg. Margin %"
-            value={`${avgMargin}%`}
+            value={hasCOMargin ? `${avgMargin}%` : "—"}
             icon={TrendingUp}
-            trend={parseFloat(avgMargin) >= 30 ? "On target" : "Below target"}
+            subtitle={hasCOMargin ? "On approved change orders" : "No approved change orders yet"}
+            trend={hasCOMargin ? (parseFloat(avgMargin) >= 30 ? "On target" : "Below target") : undefined}
             trendUp={parseFloat(avgMargin) >= 30}
           />
           <StatCard

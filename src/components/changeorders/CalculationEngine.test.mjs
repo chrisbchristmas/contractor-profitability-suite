@@ -1,4 +1,4 @@
-// Run: npx esbuild src/components/changeorders/CalculationEngine.test.mjs --bundle --format=esm --log-level=error | node --input-type=module
+// Run: npx esbuild src/components/changeorders/CalculationEngine.test.mjs --bundle --format=esm --platform=node --log-level=error | node --input-type=module
 import assert from "node:assert/strict";
 import { calculateContractorPerformance, calculateJobMargins, rankJobsByProfitability } from "./CalculationEngine.jsx";
 
