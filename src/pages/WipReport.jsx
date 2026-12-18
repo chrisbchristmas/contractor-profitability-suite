@@ -174,14 +174,14 @@ export default function WipReport() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
-                    <th className="text-left font-semibold text-foreground px-4 py-3 whitespace-nowrap">Job Name</th>
-                    <th className="text-right font-semibold text-foreground px-4 py-3 whitespace-nowrap">Contract Value</th>
-                    <th className="text-right font-semibold text-foreground px-4 py-3 whitespace-nowrap">Est. Total Cost</th>
-                    <th className="text-right font-semibold text-foreground px-4 py-3 whitespace-nowrap">Cost to Date</th>
-                    <th className="text-right font-semibold text-foreground px-4 py-3 whitespace-nowrap">% Complete</th>
-                    <th className="text-right font-semibold text-foreground px-4 py-3 whitespace-nowrap">Earned Revenue</th>
-                    <th className="text-right font-semibold text-foreground px-4 py-3 whitespace-nowrap">Billed to Date</th>
-                    <th className="text-right font-semibold text-foreground px-4 py-3 whitespace-nowrap">Over/(Under) Billed</th>
+                    <th className="text-left font-semibold text-foreground px-4 py-3">Job Name</th>
+                    <th className="text-right font-semibold text-foreground px-4 py-3">Contract Value</th>
+                    <th className="text-right font-semibold text-foreground px-4 py-3">Est. Total Cost</th>
+                    <th className="text-right font-semibold text-foreground px-4 py-3">Cost to Date</th>
+                    <th className="text-right font-semibold text-foreground px-4 py-3">% Complete</th>
+                    <th className="text-right font-semibold text-foreground px-4 py-3">Earned Revenue</th>
+                    <th className="text-right font-semibold text-foreground px-4 py-3">Billed to Date</th>
+                    <th className="text-right font-semibold text-foreground px-4 py-3">Over/(Under) Billed</th>
                   </tr>
                 </thead>
                 <tbody>

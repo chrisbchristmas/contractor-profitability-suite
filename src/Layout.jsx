@@ -37,24 +37,9 @@ const navItems = [
   { label: "Marketing", icon: BarChart2, page: "MarketingInsights" },
 ];
 
-// Sync dark mode with system preference
-function useDarkMode() {
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = (e) => {
-      document.documentElement.classList.toggle("dark", e.matches);
-    };
-    apply(mq);
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
-}
-
 export default function Layout({ children, currentPageName }) {
   const [user, setUser] = useState(undefined);
   const location = useLocation();
-
-  useDarkMode();
 
   useEffect(() => {
     base44.auth.me().then(setUser).catch(() => setUser(null));
@@ -122,7 +107,7 @@ export default function Layout({ children, currentPageName }) {
       </aside>
 
       {/* Main */}
-      <div className="flex-1 flex flex-col min-h-0 lg:pl-60">
+      <div className="flex-1 flex flex-col min-h-0 min-w-0 lg:pl-60">
         {/* Mobile Header */}
         <MobileHeader currentPageName={currentPageName} />
 
