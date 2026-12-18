@@ -108,7 +108,7 @@ function AlertRow({ job }) {
             <AlertTriangle className="w-5 h-5 text-red-500 flex-shrink-0" />
             <div>
               <p className="font-semibold text-slate-900">{job.job_name}</p>
-              <p className="text-xs text-slate-400">{job.client_name || "—"} · ${(job.contract_price || 0).toLocaleString()}</p>
+              <p className="text-xs text-slate-400">{job.client_name || "—"} · ${(job.contract_value || job.contract_price || 0).toLocaleString()}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">

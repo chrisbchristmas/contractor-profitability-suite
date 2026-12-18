@@ -31,3 +31,6 @@ dist-ssr
 base44/.app.jsonc
 base44_export/.supabase_service_role_key.txt
 supabase/.temp/
+
+# demo video frames and renders
+video/build/
