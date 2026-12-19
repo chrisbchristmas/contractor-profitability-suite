@@ -198,69 +198,6 @@ export function calculateProfitAtRisk(changeOrders, targetMargin) {
     .reduce((s, co) => s + (co.leakage_amount || 0), 0);
 }
 
-// Job-level direct cost calculations (from raw job fields).
-// burdenPercent applies labor burden to the wage cost. When omitted, falls
-// back to the per-job override (job.labor_burden_percent), else 0 (raw wage).
-export function calculateJobDirectMetrics(job, burdenPercent) {
-  const contractPrice = job.contract_value || job.contract_price || 0;
-  const bp = burdenPercent != null
-    ? Number(burdenPercent) || 0
-    : (job.labor_burden_percent != null ? Number(job.labor_burden_percent) || 0 : 0);
-  const laborCostRaw = (job.actual_labor_hours || 0) * (job.labor_rate || 0);
-  const laborCost = laborCostRaw * (1 + bp / 100);
-  const totalCost = laborCost + (job.material_cost || 0) + (job.subcontractor_cost || 0) + (job.overhead_cost || 0);
-  const profit = contractPrice - totalCost;
-  const marginPercent = contractPrice > 0 ? (profit / contractPrice) * 100 : 0;
-  const actualHours = job.actual_labor_hours || job.total_estimated_hours || 0;
-  const profitPerHour = actualHours > 0 ? profit / actualHours : 0;
-  return { contractPrice, laborCost, laborCostRaw, burdenPercent: bp, totalCost, profit, marginPercent, profitPerHour };
-}
-
-// Profit Forecast Engine
-export function calculateProfitForecast(job, burdenPercent) {
-  const contractPrice = job.contract_value || job.contract_price || 0;
-  const { totalCost } = calculateJobDirectMetrics(job, burdenPercent);
-  const estimatedRemaining = job.estimated_remaining_costs || 0;
-  const projectedTotalCost = totalCost + estimatedRemaining;
-  const projectedProfit = contractPrice - projectedTotalCost;
-  const projectedMargin = contractPrice > 0 ? (projectedProfit / contractPrice) * 100 : 0;
-  return {
-    projectedTotalCost: r2(projectedTotalCost),
-    projectedProfit: r2(projectedProfit),
-    projectedMargin: r2(projectedMargin),
-  };
-}
-
-// Profit Health Score
-export function calculateProfitHealthScore(job) {
-  const { marginPercent, profitPerHour } = calculateJobDirectMetrics(job);
-  const targetProfitPerHour = job.target_profit_per_hour || 50;
-  const score = Math.min(100, Math.max(0,
-    (marginPercent * 0.5) + ((profitPerHour / targetProfitPerHour) * 50)
-  ));
-  const level = score < 41 ? "Critical" : score < 71 ? "Moderate" : "Healthy";
-  const color = score < 41 ? "text-red-600" : score < 71 ? "text-amber-500" : "text-emerald-600";
-  const bg = score < 41 ? "bg-red-50 border-red-200" : score < 71 ? "bg-amber-50 border-amber-200" : "bg-emerald-50 border-emerald-200";
-  return { score: r2(score), level, color, bg };
-}
-
-// Estimate vs Actual Analysis
-export function calculateEstimateVariance(estimate, job) {
-  const estimatedCost = (estimate.estimated_labor_cost || 0) + (estimate.estimated_material_cost || 0) +
-    (estimate.estimated_subcontractor_cost || 0) + (estimate.estimated_overhead || 0);
-  const { totalCost } = calculateJobDirectMetrics(job);
-  const costVariance = totalCost - estimatedCost;
-  const variancePercent = estimatedCost > 0 ? (costVariance / estimatedCost) * 100 : 0;
-  return { estimatedCost: r2(estimatedCost), actualCost: r2(totalCost), costVariance: r2(costVariance), variancePercent: r2(variancePercent) };
-}
-
-// Job Profit Ranking — sort by profit_per_hour DESC
-export function rankJobsByProfitability(jobs) {
-  return jobs
-    .map(job => ({ ...job, _metrics: calculateJobDirectMetrics(job) })).filter(job => job._metrics.totalCost > 0) // no costs logged yet = nothing to rank, not a 100% margin
-    .sort((a, b) => b._metrics.profitPerHour - a._metrics.profitPerHour);
-}
-
 // Contractor Performance Summary
 export function calculateContractorPerformance(jobs, changeOrders = []) {
   const activeJobs = jobs.filter(j => (j.status || j.job_status) === "active");

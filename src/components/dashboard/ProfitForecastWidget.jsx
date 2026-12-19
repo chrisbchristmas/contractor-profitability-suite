@@ -1,19 +1,21 @@
 import React from "react";
 import { TrendingUp, TrendingDown } from "lucide-react";
-import { calculateProfitForecast, calculateJobDirectMetrics } from "@/components/changeorders/CalculationEngine";
 import { cn } from "@/lib/utils";
 
 const fmt = (n) => `$${(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 
+// jobs: computeJobProfitability() output. Shows the five active jobs with the thinnest projected margin.
 export default function ProfitForecastWidget({ jobs }) {
-  const activeJobs = jobs.filter(j => (j.status || j.job_status) === "active" && j.estimated_remaining_costs > 0);
-  if (activeJobs.length === 0) return null;
-
-  const forecasts = activeJobs.map(job => ({
-    job,
-    current: calculateJobDirectMetrics(job),
-    forecast: calculateProfitForecast(job),
-  }));
+  const forecasts = jobs
+    .filter(j => (j.status || j.job_status) === "active")
+    .sort((a, b) => a._metrics.marginPercent - b._metrics.marginPercent)
+    .slice(0, 5)
+    .map(job => ({
+      job,
+      current: { marginPercent: job._metrics.currentMargin },
+      forecast: { projectedMargin: job._metrics.marginPercent, projectedProfit: job._metrics.profit },
+    }));
+  if (forecasts.length === 0) return null;
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-5">

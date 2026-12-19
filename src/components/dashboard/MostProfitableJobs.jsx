@@ -1,12 +1,12 @@
 import React from "react";
 import { Trophy } from "lucide-react";
-import { rankJobsByProfitability } from "@/components/changeorders/CalculationEngine";
 import { cn } from "@/lib/utils";
 
 const fmt = (n) => `$${(n || 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}`;
 
+// jobs: computeJobProfitability() output (only jobs with costs logged)
 export default function MostProfitableJobs({ jobs }) {
-  const ranked = rankJobsByProfitability(jobs).slice(0, 5);
+  const ranked = [...jobs].sort((a, b) => b._metrics.profitPerHour - a._metrics.profitPerHour).slice(0, 5);
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-5">
@@ -27,7 +27,7 @@ export default function MostProfitableJobs({ jobs }) {
                 </span>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-slate-800 truncate">{job.job_name}</p>
-                  <p className="text-xs text-slate-400">{m.marginPercent.toFixed(1)}% margin</p>
+                  <p className="text-xs text-slate-400">{m.marginPercent.toFixed(1)}% projected margin</p>
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-semibold text-emerald-600">{fmt(m.profit)}</p>

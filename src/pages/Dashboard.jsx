@@ -18,6 +18,8 @@ import { calculateJobMargins, calculateProfitAtRisk, calculateUpcomingCollection
 import ContractorPerformanceBar from "@/components/dashboard/ContractorPerformanceBar";
 import MostProfitableJobs from "@/components/dashboard/MostProfitableJobs";
 import ProfitForecastWidget from "@/components/dashboard/ProfitForecastWidget";
+import { useCustomerAuth } from "@/lib/CustomerAuthContext";
+import { computeJobProfitability } from "@/lib/jobVariance";
 
 export default function Dashboard() {
   const [currentUser, setCurrentUser] = React.useState(null);
@@ -40,6 +42,22 @@ export default function Dashboard() {
     queryKey: ["invoices"],
     queryFn: () => base44.entities.Invoice.list("-created_date"),
   });
+
+  // Logged costs for the profitability widgets. shortcut: newest 500 rows each, same as the WIP report; page or aggregate server-side once an account outgrows that.
+  const { customer } = useCustomerAuth();
+  const { data: timeEntries = [] } = useQuery({
+    queryKey: ["timeEntries", "dashboard"],
+    queryFn: () => base44.entities.TimeEntry.list("-created_date", 500),
+  });
+  const { data: crewCosts = [] } = useQuery({
+    queryKey: ["crewCosts", "dashboard"],
+    queryFn: () => base44.entities.CrewCost.list("-created_date", 500),
+  });
+  const { data: jobExpenses = [] } = useQuery({
+    queryKey: ["jobExpenses", "dashboard"],
+    queryFn: () => base44.entities.JobExpense.list("-created_date", 500),
+  });
+  const jobProfitability = computeJobProfitability(jobs, changeOrders, timeEntries, crewCosts, jobExpenses, customer);
 
   const handleRefresh = useCallback(async () => {
     await Promise.all([refetchJobs(), refetchCOs(), refetchFlags()]);
@@ -203,8 +221,8 @@ export default function Dashboard() {
           <ProfitPaceCard jobs={enrichedJobs} user={currentUser} />
           <ProfitAtRiskCard profitAtRisk={profitAtRisk} />
           <CashFlowCard upcoming14Days={upcoming14Days} />
-          <MostProfitableJobs jobs={jobs} />
-          <ProfitForecastWidget jobs={jobs} />
+          <MostProfitableJobs jobs={jobProfitability} />
+          <ProfitForecastWidget jobs={jobProfitability} />
           <Link to={createPageUrl("CalculatorHub")} className="block">
             <div className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl p-4 flex items-center gap-3 transition-colors cursor-pointer">
               <Calculator className="h-5 w-5 flex-shrink-0" />

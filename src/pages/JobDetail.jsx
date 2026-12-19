@@ -492,7 +492,7 @@ export default function JobDetail() {
 
       {/* Scorecard tab */}
       {activeTab === "scorecard" && showScorecard && (
-        <JobCloseoutScorecard job={job} changeOrders={changeOrders} />
+        <JobCloseoutScorecard job={job} changeOrders={changeOrders} timeEntries={timeEntries} crewCosts={crewCosts} expenses={jobExpenses} />
       )}
 
       {/* Invoices tab */}

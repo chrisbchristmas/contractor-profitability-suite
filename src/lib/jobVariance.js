@@ -3,7 +3,7 @@
  * Mirrors the math in the checkProfitLeakage backend function so the
  * JobDetail banner/panel and the persisted profit_alerts stay in sync.
  */
-import { burdenedLaborCost, rawLaborCost } from "@/lib/laborBurden";
+import { burdenedLaborCost, rawLaborCost, getBurdenPercent } from "@/lib/laborBurden";
 import { coRevenuePreTax } from "@/components/changeorders/CalculationEngine";
 
 export const COST_CATEGORIES = [
@@ -58,13 +58,17 @@ export function computeCategoryEstimates(job) {
   };
 }
 
+/** Hours logged against a job: time entries + employee crew days. */
+export function loggedLaborHours(timeEntries, crewCosts) {
+  return sum(timeEntries, (e) => e.hours) +
+    sum((crewCosts || []).filter((c) => c.worker_type === "Employee"), (c) => c.hours_worked);
+}
+
 /** Labor % complete (0..1) used as the job-progress proxy for projections. */
 export function computeLaborPctComplete(job, timeEntries, crewCosts) {
   const estHours = Number(job.estimated_labor_hours) || 0;
   if (estHours <= 0) return null;
-  const actualHours =
-    sum(timeEntries, (e) => e.hours) +
-    sum((crewCosts || []).filter((c) => c.worker_type === "Employee"), (c) => c.hours_worked);
+  const actualHours = loggedLaborHours(timeEntries, crewCosts);
   if (actualHours <= 0) return null;
   return Math.min(actualHours / estHours, 1);
 }
@@ -125,6 +129,34 @@ export function computeJobVariance(job, changeOrders, timeEntries, crewCosts, ex
     alerts,
     threshold,
   };
+}
+
+/**
+ * Projected-at-completion profitability per job from logged costs, for the dashboard widgets.
+ * Takes the unfiltered lists. Jobs with no costs logged are left out: that is "no margin yet", not a 100% margin.
+ */
+export function computeJobProfitability(jobs, changeOrders, timeEntries, crewCosts, expenses, customer) {
+  const of = (rows, id) => (rows || []).filter((x) => x.job_id === id);
+  return (jobs || [])
+    .map((job) => {
+      const time = of(timeEntries, job.id);
+      const crew = of(crewCosts, job.id);
+      const v = computeJobVariance(job, of(changeOrders, job.id), time, crew, of(expenses, job.id), getBurdenPercent(job, customer));
+      const profit = v.adjustedRevenue - v.projectedTotalCost;
+      // Costs are projected to completion, so hours are too: the estimate, until the job runs past it.
+      const hours = Math.max(Number(job.estimated_labor_hours) || 0, loggedLaborHours(time, crew));
+      return {
+        ...job,
+        _metrics: {
+          totalCost: v.totalActual,
+          currentMargin: v.currentMargin,
+          marginPercent: v.projectedMargin,
+          profit,
+          profitPerHour: hours > 0 ? profit / hours : 0,
+        },
+      };
+    })
+    .filter((job) => job._metrics.totalCost > 0);
 }
 
 /** Compose the profit_alerts string for a job (variance alerts only). */

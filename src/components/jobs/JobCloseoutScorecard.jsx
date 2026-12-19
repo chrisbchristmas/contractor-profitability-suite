@@ -1,6 +1,9 @@
 import React from "react";
 import { cn } from "@/lib/utils";
-import { calculateJobDirectMetrics } from "@/components/changeorders/CalculationEngine";
+import { useCustomerAuth } from "@/lib/CustomerAuthContext";
+import { getBurdenPercent } from "@/lib/laborBurden";
+import { computeJobVariance, loggedLaborHours } from "@/lib/jobVariance";
+import { approvedCOCost } from "@/lib/wipReport";
 import { CheckCircle, AlertTriangle, XCircle } from "lucide-react";
 
 function fmt(n) {
@@ -15,20 +18,32 @@ function pct(n) {
  * Health badge: GREEN if actual margin within 2% of estimated,
  * YELLOW if 2-5% below estimated, RED if more than 5% below.
  */
-export default function JobCloseoutScorecard({ job, changeOrders = [] }) {
-  const contractValue = job.contract_value || job.contract_price || 0;
+export default function JobCloseoutScorecard({ job, changeOrders = [], timeEntries = [], crewCosts = [], expenses = [] }) {
+  const { customer } = useCustomerAuth();
+  // Actuals come from logged time, crew and expenses; the job.actual_labor_hours / job.material_cost columns are never written.
+  const v = computeJobVariance(job, changeOrders, timeEntries, crewCosts, expenses, getBurdenPercent(job, customer));
+  // Nothing logged means nothing to score; a table of zeros would read as a 100% margin, "On Track".
+  if (v.totalActual <= 0) {
+    return (
+      <div className="bg-card rounded-xl border border-border p-6 text-sm text-muted-foreground">
+        No time, crew or expense costs were logged on this job, so there are no actuals to score.
+      </div>
+    );
+  }
+  const cat = Object.fromEntries(v.categories.map(c => [c.key, c]));
+  const contractValue = v.adjustedRevenue;
   const estLaborHours = job.estimated_labor_hours || job.total_estimated_hours || 0;
-  const actLaborHours = job.actual_labor_hours || 0;
-  const laborRate = job.labor_rate || 0;
+  const actLaborHours = loggedLaborHours(timeEntries, crewCosts);
 
-  const estLaborCost = (estLaborHours * laborRate) || (job.estimated_cost || 0) * 0.5;
-  const actLaborCost = actLaborHours * laborRate;
+  const estLaborCost = cat.labor.estimated;
+  const actLaborCost = cat.labor.actual;
 
-  const estMaterialCost = job.estimated_material_cost || 0;
-  const actMaterialCost = job.material_cost || 0;
+  const estMaterialCost = cat.materials.estimated;
+  const actMaterialCost = cat.materials.actual;
 
-  const estTotalCost = job.estimated_cost || (estLaborCost + estMaterialCost + (job.subcontractor_cost || 0) + (job.overhead_cost || 0));
-  const { totalCost: actTotalCost } = calculateJobDirectMetrics(job);
+  // Approved change orders are in the revenue, so their cost belongs in the estimate (same as the WIP report).
+  const estTotalCost = (Number(job.estimated_cost) || v.totalEstimated) + approvedCOCost(changeOrders);
+  const actTotalCost = v.totalActual;
 
   const estMargin = contractValue > 0 ? ((contractValue - estTotalCost) / contractValue) * 100 : 0;
   const actMargin = contractValue > 0 ? ((contractValue - actTotalCost) / contractValue) * 100 : 0;
@@ -48,7 +63,7 @@ export default function JobCloseoutScorecard({ job, changeOrders = [] }) {
   const HealthIcon = hc.icon;
 
   const rows = [
-    { label: "Labor Hours", est: estLaborHours ? `${estLaborHours} hrs` : "—", act: `${actLaborHours} hrs`, variance: estLaborHours > 0 ? `${((actLaborHours - estLaborHours)).toFixed(1)} hrs` : "—" },
+    { label: "Labor Hours", est: estLaborHours ? `${estLaborHours} hrs` : "—", act: `${+actLaborHours.toFixed(1)} hrs`, variance: estLaborHours > 0 ? `${((actLaborHours - estLaborHours)).toFixed(1)} hrs` : "—" },
     { label: "Labor Cost", est: `$${fmt(estLaborCost)}`, act: `$${fmt(actLaborCost)}`, variance: `$${fmt(actLaborCost - estLaborCost)}`, isCurrency: true },
     { label: "Material Cost", est: `$${fmt(estMaterialCost)}`, act: `$${fmt(actMaterialCost)}`, variance: `$${fmt(actMaterialCost - estMaterialCost)}`, isCurrency: true },
     { label: "Total Cost", est: `$${fmt(estTotalCost)}`, act: `$${fmt(actTotalCost)}`, variance: `$${fmt(actTotalCost - estTotalCost)}`, isCurrency: true },

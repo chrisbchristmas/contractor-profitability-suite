@@ -9,7 +9,8 @@
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p ./jsconfig.json",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "esbuild src/all.test.mjs --bundle --format=esm --platform=node --alias:@=./src --outfile=node_modules/.cache/tests.mjs --log-level=error && node node_modules/.cache/tests.mjs && node scripts/static-routes.test.mjs"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",

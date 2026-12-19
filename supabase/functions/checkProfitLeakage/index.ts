@@ -40,14 +40,6 @@ Deno.serve(async (req) => {
       : (customer?.variance_alert_threshold_percent != null ? Number(customer.variance_alert_threshold_percent) : DEFAULT_VARIANCE_THRESHOLD)) || DEFAULT_VARIANCE_THRESHOLD;
 
     const contractPrice = job.contract_value || job.contract_price || 0;
-    const laborCostRaw = (job.actual_labor_hours || 0) * (job.labor_rate || 0);
-    const laborCost = laborCostRaw * (1 + burdenPercent / 100);
-    const totalCost = laborCost + (job.material_cost || 0) + (job.subcontractor_cost || 0) + (job.overhead_cost || 0);
-    const profit = contractPrice - totalCost;
-    const marginPercent = contractPrice > 0 ? (profit / contractPrice) * 100 : 0;
-    const profitPerHour = (job.actual_labor_hours || 0) > 0 ? profit / job.actual_labor_hours : 0;
-    const targetProfitPerHour = job.target_profit_per_hour || 50;
-    const profitHealthScore = Math.min(100, Math.max(0, (marginPercent * 0.5) + ((profitPerHour / targetProfitPerHour) * 50)));
 
     const [timeEntries, crewCosts, expenses, changeOrders] = await Promise.all([
       entities.TimeEntry.filter({ job_id: jobId }),
@@ -103,11 +95,13 @@ Deno.serve(async (req) => {
     }
 
     const alerts = [];
-    if (marginPercent < 15) alerts.push('Low margin job');
-    if (job.estimated_labor_hours && job.actual_labor_hours > job.estimated_labor_hours * 1.15) {
+    // Alerts and the stored margin come from logged costs (time, crew, expenses); the job.actual_labor_hours /
+    // job.material_cost columns are never written by the app.
+    if (totalActual > 0 && projectedMargin < 15) alerts.push('Low margin job');
+    if (estHours > 0 && actualHours > estHours * 1.15) {
       alerts.push('Labor hours exceeding estimate');
     }
-    if (job.estimated_material_cost && job.material_cost > job.estimated_material_cost * 1.20) {
+    if (materialsEst > 0 && materialsActual > materialsEst * 1.20) {
       alerts.push('Material cost overrun');
     }
     if (projectedMargin < (job.target_margin_percent || 15)) {
@@ -119,19 +113,12 @@ Deno.serve(async (req) => {
 
     await entities.Job.update(jobId, {
       profit_alerts: alerts.join(', ') || null,
-      true_margin_percent: Math.round(marginPercent * 100) / 100,
+      true_margin_percent: totalActual > 0 ? Math.round(projectedMargin * 100) / 100 : null, // no costs logged = no margin yet, not 100%
     });
 
     return Response.json({
       success: true,
-      labor_cost: laborCost,
-      labor_cost_raw: laborCostRaw,
       burden_percent: burdenPercent,
-      total_cost: totalCost,
-      profit,
-      margin_percent: marginPercent,
-      profit_per_hour: profitPerHour,
-      profit_health_score: profitHealthScore,
       projected_total_cost: projectedTotalCost,
       projected_profit: adjustedRevenue - projectedTotalCost,
       projected_margin: projectedMargin,
