@@ -31,5 +31,10 @@ assert.equal(c.totalCost, 1000);
 assert.equal(c.marginPercent, 75);
 assert.equal(c.profitPerHour, 300);
 
+// Costs but no hours anywhere: there is no hourly rate, and it must not read as $0/hr.
+const d = computeJobProfitability([{ id: "d", contract_value: 1000 }], [], [], [], [{ job_id: "d", category: "materials", amount: 900 }], null)[0]._metrics;
+assert.equal(d.profit, 100);
+assert.equal(d.profitPerHour, null);
+
 assert.deepEqual(computeJobProfitability([], [], [], [], [], null), []);
 console.log("jobVariance ok");

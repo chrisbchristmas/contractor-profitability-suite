@@ -152,7 +152,7 @@ export function computeJobProfitability(jobs, changeOrders, timeEntries, crewCos
           currentMargin: v.currentMargin,
           marginPercent: v.projectedMargin,
           profit,
-          profitPerHour: hours > 0 ? profit / hours : 0,
+          profitPerHour: hours > 0 ? profit / hours : null, // no hours estimated or logged: no rate to show
         },
       };
     })

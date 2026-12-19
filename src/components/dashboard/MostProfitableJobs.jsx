@@ -31,7 +31,7 @@ export default function MostProfitableJobs({ jobs }) {
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-semibold text-emerald-600">{fmt(m.profit)}</p>
-                  <p className="text-xs text-slate-400">{fmt(m.profitPerHour)}/hr</p>
+                  {m.profitPerHour !== null && <p className="text-xs text-slate-400">{fmt(m.profitPerHour)}/hr</p>}
                 </div>
               </div>
             );
