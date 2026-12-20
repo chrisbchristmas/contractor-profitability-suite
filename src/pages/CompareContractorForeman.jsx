@@ -9,7 +9,7 @@ export default function CompareContractorForeman() {
       h1="Contractor Profitability Suite vs Contractor Foreman: Which Do You Need?"
       metaTitle="Contractor Profitability Suite vs Contractor Foreman: Margin Tracking vs All-in-One PM"
       metaDescription="Compare Contractor Profitability Suite vs Contractor Foreman for job costing, change orders, and profit tracking. See which tool fits a small contractor team."
-      intro="Contractor Foreman is an affordable all-in-one project management platform for small contractors: schedules, estimates, invoices, timesheets, and more. CPS is narrower and cheaper still on the margin side: it exists to protect per-job profit, not to run your whole office."
+      intro="Contractor Foreman is an affordable all-in-one project management platform for small contractors: schedules, estimates, invoices, timesheets, and more. CPS is narrower, focused on the margin side: it exists to protect per-job profit, not to run your whole office."
       whenOtherBetter="If you want one low-cost app to run scheduling, documents, timesheets, and day-to-day project admin, Contractor Foreman covers a lot for about $49+/mo. If your main problem is profit slipping through change orders and unbilled costs, CPS is the focused tool for that."
       competitorAnswers={{
         job_costing_depth: { text: "Job costing and estimates within a broad all-in-one PM toolkit.", level: "partial" },
