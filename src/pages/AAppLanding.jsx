@@ -267,7 +267,7 @@ export default function AAppLanding() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="text-3xl font-bold text-slate-900 mb-6">Built by a contractor, not a software company</h2>
           <p className="text-slate-600 leading-relaxed text-lg">
-            I built this because I was losing money on change orders and my accounting software could not tell me which jobs were actually profitable. It does one thing: shows you your real margin per job before it is too late to fix it. If it does not pay for itself on your first job, cancel and I will refund you.
+            I built this for small contractors who lose money on change orders because their accounting software cannot tell them which jobs are actually profitable. It does one thing: shows you your real margin per job before it is too late to fix it. If it does not pay for itself, email us within 30 days of your first charge and we will refund you.
           </p>
         </div>
       </section>

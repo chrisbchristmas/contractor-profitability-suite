@@ -32,7 +32,7 @@ export default function TermsOfService() {
           <ul className="list-disc pl-5 space-y-1 mt-2">
             <li><strong>Auto-renewal:</strong> Subscriptions automatically renew at the end of each billing cycle unless canceled before the renewal date.</li>
             <li><strong>Renewal notice:</strong> Your subscription renews at the then-current price each month. You can cancel online at any time before renewal via the billing portal in your account settings. Free-trial users are charged automatically when the trial ends unless they cancel first, and we will send a reminder email before the first charge where required by law.</li>
-            <li><strong>Cancellation:</strong> You may cancel your subscription at any time from your account settings or by contacting support. Cancellation stops future billing cycles but does not refund the current paid period.</li>
+            <li><strong>Cancellation:</strong> You may cancel your subscription at any time from your account settings or by contacting support. Cancellation stops future billing cycles. Refunds are governed by the Refund Policy below.</li>
             <li><strong>Price changes:</strong> We may change subscription fees with reasonable advance notice. Any price change takes effect at the start of your next billing cycle following the notice.</li>
           </ul>
         </section>
@@ -40,7 +40,7 @@ export default function TermsOfService() {
         <section>
           <h2 className="text-lg font-semibold text-slate-900 mb-2">4. Refund Policy</h2>
           <p>
-            Subscription fees are non-refundable. If you cancel your subscription, you will continue to have access to the Service through the end of your current paid billing period, but no refunds are issued for partial billing periods. You may cancel at any time to prevent future charges. New accounts that include a free trial are not charged until the trial period ends.
+            If you are not satisfied, email us within 30 days of your first paid charge and we will refund that charge in full. After that, subscription fees are non-refundable. If you cancel your subscription, you will continue to have access to the Service through the end of your current paid billing period, and no refunds are issued for partial billing periods after the 30-day window. You may cancel at any time to prevent future charges. New accounts that include a free trial are not charged until the trial period ends.
           </p>
         </section>
 
