@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Calculator, TrendingUp, ArrowRight, CheckCircle, AlertTriangle, XCircle } from "lucide-react";
 import { safeJsonLd } from "@/utils/safeJsonLd";
+import { useSeoTitle } from "@/components/seo/SeoMeta";
 import LeadCapture from "@/components/leads/LeadCapture";
 
 // ---------- helpers ----------
@@ -64,10 +65,7 @@ export default function FreeJobCostingCalculator() {
   const [overhead, setOverhead] = useState("15");
   const [profitTarget, setProfitTarget] = useState("20");
 
-  useEffect(() => {
-    document.title = "Free Contractor Job Costing Calculator | Free Tool";
-    return () => { document.title = "Contractor Profitability Suite"; };
-  }, []);
+  useSeoTitle("Free Contractor Job Costing Calculator | Free Tool");
 
   const results = useMemo(() => {
     const cv = num(contractValue);

@@ -4,6 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { supabase } from "@/api/supabaseClient";
 import { Info, TrendingUp, AlertTriangle, CheckCircle, XCircle, Mail, ArrowRight } from "lucide-react";
 import { safeJsonLd } from "@/utils/safeJsonLd";
+import { useSeoTitle } from "@/components/seo/SeoMeta";
 import LeadCapture from "@/components/leads/LeadCapture";
 
 // ---------- helpers ----------
@@ -113,11 +114,10 @@ export default function FreeCalculator() {
 
   // Set page meta
   useEffect(() => {
-    document.title = "Free Change Order Profit Calculator | Free Tool";
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", "Free calculator shows your true change order profit including labor burden, overhead, and markup. No signup required.");
-    return () => { document.title = "Contractor Profitability Suite"; };
   }, []);
+  useSeoTitle("Free Change Order Profit Calculator | Free Tool");
 
   const set = (key, val) => setInputs(prev => ({ ...prev, [key]: val }));
 
