@@ -4,8 +4,10 @@ import { createPageUrl } from "@/utils";
 import { Link } from "react-router-dom";
 import { Calendar, Clock, ArrowRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { useSeoTitle } from "@/components/seo/SeoMeta";
 
 export default function Resources() {
+  useSeoTitle("Contractor Profitability Resources & Guides | Contractor Profitability Suite");
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
